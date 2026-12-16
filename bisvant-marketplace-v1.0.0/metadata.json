@@ -1,0 +1,6 @@
+{
+  "name": "BISVANT",
+  "description": "BISVANT — A World of Choices. International luxury e-commerce marketplace based in Bangladesh with curated fashion, electronics, and lifestyle collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
