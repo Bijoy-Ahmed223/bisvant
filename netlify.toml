@@ -1,0 +1,21 @@
+# The app lives in a subfolder; build and publish paths are relative to it.
+[build]
+  base = "bisvant-marketplace-v1.0.0"
+  # Install from bun.lock with a Bun that understands its lockfile format,
+  # then run the project's "build" script (vite build). Installing here makes
+  # the build work even when the platform's own install step is skipped.
+  command = "npx --yes bun@1.4.5 install --frozen-lockfile && npx --yes bun@1.4.5 run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 needs Node ^20.19 or >=22.12.
+  NODE_VERSION = "24"
+  # bun.lock uses lockfile format v2, which older Bun releases can't read.
+  BUN_VERSION = "1.4.5"
+
+# The app routes on the client with history.pushState, so deep links
+# (e.g. /products/123) must fall back to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
